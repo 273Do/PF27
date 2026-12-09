@@ -5,17 +5,26 @@ import { getBannerList, getFooterProfile } from "@/lib/fetch-contents";
 
 const { contents: banners } = await getBannerList();
 const { mail, links } = await getFooterProfile();
+
+const toSiteName = (link: string) => {
+  try {
+    return new URL(link).hostname;
+  } catch {
+    return link;
+  }
+};
 ---
 
 <footer class="-mt-2 flex flex-col-reverse text-muted-foreground sm:flex-row sm:justify-between">
   <div class="mt-2 flex flex-col gap-2">
     <div class="flex flex-col items-start gap-2">
-      <button id="banner-copy" class="cursor-copy">
-        <Image src="/imgs/banner.png" width="200" height="40" alt="banner" />
+      <button id="banner-copy" class="cursor-copy" aria-label="Copy banner HTML">
+        <Image src="/imgs/banner.png" width="200" height="40" alt="" />
       </button>
+      <span id="banner-copy-status" class="sr-only" aria-live="polite"></span>
       {banners.map(({ link, imageLink }) => (
         <a href={link} class="cursor-alias" target="_blank" rel="noopener noreferrer">
-          <Image src={imageLink} width="200" height="40" alt={link} />
+          <Image src={imageLink} width="200" height="40" alt={toSiteName(link)} />
         </a>
       ))}
     </div>
@@ -49,11 +58,21 @@ const { mail, links } = await getFooterProfile();
     const bannerHTML = `<a href="${URL}" target="_blank" rel="noopener noreferrer" class="cursor-copy"><img src="${URL}/imgs/banner.png" /></a>`;
 
     const bannerEl = document.getElementById("banner-copy");
+    const statusEl = document.getElementById("banner-copy-status");
 
-    bannerEl?.addEventListener("click", () => {
-      navigator.clipboard.writeText(bannerHTML);
+    bannerEl?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(bannerHTML);
+        if (statusEl) statusEl.textContent = "Copied";
+      } catch {
+        if (statusEl) statusEl.textContent = "Copy failed";
+        return;
+      }
       bannerEl.classList.add("copied");
-      setTimeout(() => bannerEl.classList.remove("copied"), 1500);
+      setTimeout(() => {
+        bannerEl.classList.remove("copied");
+        if (statusEl) statusEl.textContent = "";
+      }, 1500);
     });
   }
 

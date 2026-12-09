@@ -15,7 +15,9 @@ const { name, bio, description, icon } = profile;
   <div class="flex items-center gap-4">
     <Image src={icon.url} width={75} height={75} alt={name} class="z-10 rounded-full" />
     <div>
-      <Label>{name}</Label>
+      <h1>
+        <Label>{name}</Label>
+      </h1>
       <p>{bio}</p>
     </div>
   </div>
