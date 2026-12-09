@@ -44,13 +44,13 @@ const { sandboxList } = Astro.props;
         ))}
       </div>
     </div>
-    <div class="relative hidden w-1/2 invert sm:block">
-      {sandboxList.map(({ title, image, tags, link }, i) => (
+    <div aria-hidden="true" class="relative hidden w-1/2 invert sm:block">
+      {sandboxList.map(({ image }, i) => (
         <div data-img={i} class="absolute inset-0 opacity-0 transition-opacity duration-300">
-          <img src={image.url} alt={title} class="w-full invert" />
+          <img src={image.url} alt="" class="w-full invert" />
           <div class="absolute inset-0 transition-opacity duration-300 [[data-sandbox]:hover_&]:opacity-0">
             <div class="dither-2xl w-full">
-              <img src={image.url} alt={title} class="w-full invert" />
+              <img src={image.url} alt="" class="w-full invert" />
             </div>
           </div>
         </div>

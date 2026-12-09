@@ -35,6 +35,7 @@ export function LogoAnimation() {
         </div>
       ) : (
         <Canvas
+          aria-hidden="true"
           camera={{ position: [0, 5, 0], up: [0, 0, -1], fov: 50 }}
           gl={{
             antialias: false,
