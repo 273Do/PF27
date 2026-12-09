@@ -22,7 +22,9 @@ const formatDate = (dateStr: string) => {
 ---
 
 <div class="mt-6 flex flex-col gap-2">
-  <Label>Works</Label>
+  <h2>
+    <Label>Works</Label>
+  </h2>
   <div class="group">
     {workList.map(({ id, title, tags, releaseDate, pickup }) => (
       <a

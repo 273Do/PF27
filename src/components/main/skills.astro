@@ -11,7 +11,9 @@ const { skillList } = Astro.props;
 
 <div class="mt-6 flex flex-col">
   <div class="items-center justify-between sm:flex">
-    <Label>Skills</Label>
+    <h2>
+      <Label>Skills</Label>
+    </h2>
     <div class="relative h-6 w-full">
       {skillList.map(({ skills }) => (
         <p
