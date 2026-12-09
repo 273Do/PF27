@@ -12,6 +12,9 @@ const { LOCAL_URL } = loadEnv(process.env.NODE_ENV ?? "production", process.cwd(
 export default defineConfig({
   site: process.env.SITE_URL || LOCAL_URL,
   adapter: cloudflare({ cacheOnDemandPages: true, imageCDN: false }),
+  image: {
+    domains: ["images.microcms-assets.io"],
+  },
   integrations: [
     sitemap({
       filter: (page) => !/\/(404|500)(\/|$)/.test(new URL(page).pathname),
