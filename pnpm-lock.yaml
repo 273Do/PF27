@@ -90,8 +90,8 @@ importers:
         specifier: ^0.35.2
         version: 0.35.2
       simple-icons-font:
-        specifier: ^16.25.0
-        version: 16.25.0
+        specifier: ^16.40.0
+        version: 16.40.0
       tailwind-merge:
         specifier: ^3.6.0
         version: 3.6.0
@@ -3384,8 +3384,8 @@ packages:
     resolution: {integrity: sha512-hjNax6o/ylDy9lefQEaSDtzaT3iVNtZ3WmpQnbuQNoG4xvnSKf2kSKbihZVO4JRG1TTMejs7CmNRYlWgAL66pQ==}
     engines: {node: '>=20'}
 
-  simple-icons-font@16.25.0:
-    resolution: {integrity: sha512-E1zyByC4fZxRFFdteHn15KkcsgwoQjO+V9cKOQdT4YQkkLSrCqN7n8K9IzVNSVhJPdRldL5DV1sqPg97n1hRzw==}
+  simple-icons-font@16.40.0:
+    resolution: {integrity: sha512-Wk+8s+BbQOiM30vq/o5bleCQsKcV4ui7m3/4tFpsOzlcc6tUnPA0ET0uMKLg/ORGnj2dLhQor78XUuMZhsxlDQ==}
 
   sirv@3.0.2:
     resolution: {integrity: sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==}
@@ -4041,10 +4041,12 @@ packages:
   yuku-core@0.19.0:
     resolution: {integrity: sha512-kYK9e1XdfirNhkipzW0wmMcSWcVF/CWnuugodfVYRCUwvoBefweL9HzB96OiKEhsx78V5WbUxbJqlizMX869Qg==}
     engines: {node: '>=14.18.0'}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   yuku-parser@0.19.0:
     resolution: {integrity: sha512-XrBh9ZiQK5mJVRxZBAvD6LwRyAYrK3MFtH3+onyuxFL5hFD44EC3QOmIC1FjTj6H2MMwq46/NAI+NZxLZPZgxg==}
     engines: {node: '>=14.18.0'}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   zod@4.4.3:
     resolution: {integrity: sha512-ytENFjIJFl2UwYglde2jchW2Hwm4GJFLDiSXWdTrJQBIN9Fcyp7n4DhxJEiWNAJMV1/BqWfW/kkg71UDcHJyTQ==}
@@ -7143,7 +7145,7 @@ snapshots:
       '@shikijs/vscode-textmate': 10.0.2
       '@types/hast': 3.0.4
 
-  simple-icons-font@16.25.0: {}
+  simple-icons-font@16.40.0: {}
 
   sirv@3.0.2:
     dependencies:
