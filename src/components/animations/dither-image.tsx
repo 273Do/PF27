@@ -5,14 +5,7 @@ import { Canvas, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
 import { PostProcessing } from "@/components/animations/3d/post-processing";
-
-export type DitherImageDetail = {
-  src: string;
-  width: number;
-  height: number;
-};
-
-export const DITHER_SHOW_EVENT = "dither:show";
+import { DITHER_SHOW_EVENT, type DitherImageDetail } from "@/constants/dither-image";
 
 function ImagePlane({ src }: { src: string }) {
   const texture = useTexture(src);
