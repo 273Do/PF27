@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 
+import { DitherImage } from "@/components/animations/dither-image";
 import Label from "@/components/ui/label.astro";
 import { toImageSize } from "@/lib/utils";
 import type { Sandbox } from "@/types/contents";
@@ -47,26 +48,30 @@ const { sandboxList } = Astro.props;
         ))}
       </div>
     </div>
-    <div aria-hidden="true" class="relative hidden w-1/2 invert sm:block">
+    <div aria-hidden="true" class="relative hidden w-1/2 sm:block">
       {sandboxList.map(({ image }, i) => (
         <div data-img={i} class="absolute inset-0 opacity-0 transition-opacity duration-300">
-          <Image src={image.url} {...toImageSize(image)} alt="" class="w-full invert" />
-          <div class="absolute inset-0 transition-opacity duration-300 [[data-sandbox]:hover_&]:opacity-0">
-            <div class="dither-2xl w-full">
-              <Image src={image.url} {...toImageSize(image)} alt="" class="w-full invert" />
-            </div>
-          </div>
+          <Image src={image.url} {...toImageSize(image)} alt="" class="w-full" />
         </div>
       ))}
+      <div
+        data-dither-wrapper
+        class="pointer-events-none absolute inset-x-0 top-0 opacity-0 transition-opacity duration-300 [[data-sandbox]:hover_&]:opacity-0"
+      >
+        <DitherImage client:idle />
+      </div>
     </div>
   </div>
 </div>
 
 <script>
+  import { DITHER_SHOW_EVENT, type DitherImageDetail } from "@/constants/dither-image";
+
   function init() {
     const rows = document.querySelectorAll<HTMLElement>("[data-row]");
     const imgs = document.querySelectorAll<HTMLElement>("[data-img]");
     const imgsMobile = document.querySelectorAll<HTMLElement>("[data-img-mobile]");
+    const ditherWrapper = document.querySelector<HTMLElement>("[data-dither-wrapper]");
 
     const isMobile = () => window.matchMedia("(max-width: 639px)").matches;
 
@@ -79,6 +84,17 @@ const { sandboxList } = Astro.props;
 
       imgsMobile.forEach((img) => img.classList.add("hidden"));
       imgsMobile[i]?.classList.remove("hidden");
+
+      const img = imgs[i]?.querySelector("img");
+      if (!isMobile() && img) {
+        const detail: DitherImageDetail = {
+          src: img.currentSrc || img.src,
+          width: img.width,
+          height: img.height,
+        };
+        window.dispatchEvent(new CustomEvent(DITHER_SHOW_EVENT, { detail }));
+        ditherWrapper?.classList.remove("opacity-0");
+      }
     };
 
     rows.forEach((row, i) => {

@@ -68,9 +68,6 @@ importers:
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
-      dither-plugin:
-        specifier: ^1.1.1
-        version: 1.1.1
       html2canvas:
         specifier: ^1.4.1
         version: 1.4.1
@@ -2478,9 +2475,6 @@ packages:
   diff@8.0.4:
     resolution: {integrity: sha512-DPi0FmjiSU5EvQV0++GFDOJ9ASQUVFh5kD+OzOnYdi7n3Wpm9hWWGfB/O2blfHcMVTL5WkQXSnRiK9makhrcnw==}
     engines: {node: '>=0.3.1'}
-
-  dither-plugin@1.1.1:
-    resolution: {integrity: sha512-PsgAcSoNVKkwh+Q/OopRn/2qb9HW1LRyGqT1bQe8iooYvVY1FIIqePFN9JkEIVK9rkfZdj7nXn9EUB4B7mNh6g==}
 
   dom-accessibility-api@0.5.16:
     resolution: {integrity: sha512-X7BJ2yElsnOJ30pZF4uIIDfBEVgF4XEBxL9Bxhy6dnrm5hkzqmsWHGTiHqRiITNhMyFLyAiWndIJP7Z1NTteDg==}
@@ -6213,8 +6207,6 @@ snapshots:
       dequal: 2.0.3
 
   diff@8.0.4: {}
-
-  dither-plugin@1.1.1: {}
 
   dom-accessibility-api@0.5.16: {}
 

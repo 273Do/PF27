@@ -94,7 +94,10 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor)
   vec3 baseColor = block.rgb + backgroundColor * (1.0 - coverage);
 
   // 輝度計算
-  float luminance = dot(baseColor, vec3(1., 1., 1.));
+  // 0: RGB合計, 1: 知覚輝度
+  float luminance = luminanceMethod > 0.5
+    ? dot(baseColor, vec3(0.299, 0.587, 0.114))
+    : dot(baseColor, vec3(1., 1., 1.));
 
   // Dither 判定
   bool dithered = getValue(luminance, fragCoord);
