@@ -31,7 +31,9 @@ function ImagePlane({ src }: { src: string }) {
   );
 }
 
-export function DitherImage({ className }: { className?: string }) {
+type Props = { className?: string };
+
+export function DitherImage({ className }: Props) {
   const [image, setImage] = useState<DitherImageDetail | null>(null);
 
   useEffect(() => {
