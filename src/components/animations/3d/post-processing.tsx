@@ -1,13 +1,17 @@
+import type { ComponentProps } from "react";
+
 import { EffectComposer, wrapEffect } from "@react-three/postprocessing";
 
 import { DitheringEffect } from "@/lib/dithering-effect";
 
 const Dithering = wrapEffect(DitheringEffect);
 
-export function PostProcessing() {
+type Props = ComponentProps<typeof Dithering>;
+
+export function PostProcessing(props: Props) {
   return (
     <EffectComposer>
-      <Dithering />
+      <Dithering {...props} />
     </EffectComposer>
   );
 }

@@ -41,7 +41,7 @@ export class DitheringEffect extends Effect {
 
     const uniforms = new Map<string, THREE.Uniform<number | THREE.Vector2 | THREE.Vector3>>([
       ["time", new THREE.Uniform(time)],
-      ["resolution", new THREE.Uniform(resolution)],
+      ["resolution", new THREE.Uniform(resolution.clone())],
       ["gridSize", new THREE.Uniform(gridSize)],
       ["luminanceMethod", new THREE.Uniform(luminanceMethod)],
       ["invertColor", new THREE.Uniform(invertColor ? 1 : 0)],
